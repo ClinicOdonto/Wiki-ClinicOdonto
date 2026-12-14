@@ -1,0 +1,25 @@
+name: Publicar documentação
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter repositório
+        uses: actions/checkout@v4
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Instalar MkDocs Material
+        run: pip install mkdocs-material
+      - name: Publicar no GitHub Pages
+        run: mkdocs gh-deploy --force

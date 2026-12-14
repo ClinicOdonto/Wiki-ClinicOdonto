@@ -1,0 +1,182 @@
+site_name: ClinicOdonto | LLM Wiki
+site_description: Base de conhecimento do projeto acadêmico ClinicOdonto
+site_author: Equipe ClinicOdonto
+
+docs_dir: wiki
+site_dir: site
+
+theme:
+  name: material
+  language: pt-BR
+  logo: assets/logoClinic.webp
+  favicon: assets/logoClinic.webp
+  palette:
+    - scheme: default
+      primary: teal
+      accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: Ativar modo escuro
+    - scheme: slate
+      primary: teal
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: Ativar modo claro
+  font:
+    text: Roboto
+    code: Roboto Mono
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+nav:
+  - Início: index.md
+  - Visão do projeto:
+      - "Visão geral": sinteses/visao-geral-do-projeto.md
+      - "Organização da Wiki": sinteses/organizacao-da-wiki.md
+      - "Glossário": glossario/glossario.md
+  - Atores:
+      - "Visão geral": atores/visao-geral.md
+      - "Ator — Administrador": atores/administrador.md
+      - "Ator — Dentista": atores/dentista.md
+      - "Ator — Recepcionista": atores/recepcionista.md
+  - Casos de uso:
+      - "Alterar prontuário": casos-de-uso/alterar-prontuario.md
+      - "Alterar status da consulta": casos-de-uso/alterar-status-da-consulta.md
+      - "Cadastrar consulta": casos-de-uso/cadastrar-consulta.md
+      - "Cadastrar paciente": casos-de-uso/cadastrar-paciente.md
+      - "Consultar agenda de atendimento": casos-de-uso/consultar-agenda-de-atendimento.md
+      - "Consultar histórico de consultas": casos-de-uso/consultar-historico-de-consultas.md
+      - "Consultar histórico odontológico": casos-de-uso/consultar-historico-odontologico.md
+      - "Reagendar consulta": casos-de-uso/reagendar-consulta.md
+      - "Registrar comparecimento": casos-de-uso/registrar-comparecimento.md
+      - "Registrar evolução do tratamento": casos-de-uso/registrar-evolucao-do-tratamento.md
+      - "Registrar falta": casos-de-uso/registrar-falta.md
+      - "Registrar prontuário": casos-de-uso/registrar-prontuario.md
+      - "Verificar disponibilidade": casos-de-uso/verificar-disponibilidade.md
+  - Requisitos:
+      - "Visão geral": requisitos/visao-geral.md
+      - "Requisitos não funcionais": requisitos/requisitos-nao-funcionais.md
+      - "RF01 — Cadastro e gerenciamento de pacientes": requisitos/rf01-cadastro-de-pacientes.md
+      - "RF02 — Cadastro e gerenciamento de dentistas e funcionários": requisitos/rf02-cadastro-de-dentistas-e-funcionarios.md
+      - "RF03 — Agendamento e gerenciamento de consultas": requisitos/rf03-agendamento-e-consultas.md
+      - "RF04 — Registro e acompanhamento de procedimentos odontológicos": requisitos/rf04-procedimentos-odontologicos.md
+      - "RF05 — Gerenciamento do prontuário dos pacientes": requisitos/rf05-prontuario.md
+      - "RF06 — Autenticação e controle de acesso": requisitos/rf06-autenticacao-e-controle-de-acesso.md
+      - "RF07 — Consultas e visualização de informações": requisitos/rf07-consulta-e-visualizacao-de-informacoes.md
+      - "RF08 — Geração de relatórios": requisitos/rf08-relatorios.md
+      - "RF09 — Aplicação das regras de negócio da clínica": requisitos/rf09-regras-de-negocio.md
+  - Entidades e modelo de dados:
+      - "Modelo de domínio": entidades/modelo-de-dominio.md
+      - "Diagramas MER": entidades/diagramas-mer.md
+      - "Categoria de equipamento": entidades/categoria-equipamento.md
+      - "Consulta": entidades/consulta.md
+      - "Dentista": entidades/dentista.md
+      - "Documento": entidades/documento.md
+      - "Equipamento": entidades/equipamento.md
+      - "Especialidade": entidades/especialidade.md
+      - "Paciente": entidades/paciente.md
+      - "Pagamento": entidades/pagamento.md
+      - "Prontuário": entidades/prontuario.md
+      - "Recepcionista": entidades/recepcionista.md
+      - "Uso de equipamento": entidades/uso-equipamento.md
+  - Regras de negócio:
+      - "RN01 — CPF único de paciente": regras-de-negocio/rn01-cpf-unico-de-paciente.md
+      - "RN02 — Sem conflito de horário do dentista": regras-de-negocio/rn02-sem-conflito-de-horario-do-dentista.md
+      - "RN03 — Consulta com paciente, dentista e recepcionista": regras-de-negocio/rn03-consulta-com-paciente-dentista-e-recepcionista.md
+      - "RN04 — Cada consulta gera um pagamento": regras-de-negocio/rn04-cada-consulta-gera-um-pagamento.md
+      - "RN05 — Pagamento registrado pela recepcionista": regras-de-negocio/rn05-pagamento-registrado-pela-recepcionista.md
+      - "RN06 — Só o dentista escreve no prontuário": regras-de-negocio/rn06-so-o-dentista-escreve-no-prontuario.md
+      - "RN07 — Dentista acessa só o que é seu": regras-de-negocio/rn07-dentista-acessa-so-o-que-e-seu.md
+      - "RN08 — Recepcionista administra cadastros e agenda": regras-de-negocio/rn08-recepcionista-administra-cadastros-e-agenda.md
+      - "RN09 — Uso de equipamento registrado pelo dentista": regras-de-negocio/rn09-uso-de-equipamento-registrado-pelo-dentista.md
+      - "RN10 — Status da consulta": regras-de-negocio/rn10-status-da-consulta.md
+      - "RN11 — Horário indisponível": regras-de-negocio/rn11-horario-indisponivel.md
+  - Políticas de acesso (RLS):
+      - "Visão geral": politicas/visao-geral.md
+      - "categoria-equip": politicas/categoria-equip.md
+      - "consulta-equipamento": politicas/consulta-equipamento.md
+      - "consultas": politicas/consultas.md
+      - "dentistas": politicas/dentistas.md
+      - "documentos": politicas/documentos.md
+      - "equipamento": politicas/equipamento.md
+      - "especialidade": politicas/especialidade.md
+      - "pacientes": politicas/pacientes.md
+      - "pagamento": politicas/pagamento.md
+      - "prontuario": politicas/prontuario.md
+      - "recepcionistas": politicas/recepcionistas.md
+  - Laboratórios:
+      - Laboratório 1 - Supabase e políticas de segurança:
+          - "Resumo do laboratório": labs/2026-08-12-supabase-postgresql.md
+          - "Banco de dados e segurança no ClinicOdonto": sinteses/banco-de-dados-e-seguranca.md
+      - Laboratório 2 - Modelagem de dados:
+          - "Resumo do laboratório": labs/2026-08-26-modelagem-funcoes-politicas.md
+          - "Diagramas MER — conceitual, relacional e do Minimundo": entidades/diagramas-mer.md
+          - "Modelagem orientada a documentos (MongoDB)": sinteses/modelagem-documentos-mongodb.md
+          - "Decisão — Modelagem MongoDB: embutir × referenciar": decisoes/modelagem-mongodb-embutir-vs-referenciar.md
+      - Laboratório 3 - Escalabilidade:
+          - "Resumo do laboratório": labs/2026-09-09-escalabilidade.md
+          - "Escalabilidade de bancos de dados": sinteses/escalabilidade.md
+      - Laboratório 4 - Backend e Cache-Aside:
+          - "Resumo do laboratório": labs/2026-09-23-backend.md
+          - "Cache-Aside": sinteses/cache-aside.md
+          - "Decisão — Cache-Aside com Redis": decisoes/cache-aside-redis.md
+          - "Arquitetura backend do ClinicOdonto": sinteses/arquitetura-backend.md
+      - Laboratório 5 - Object Storage:
+          - "Resumo do laboratório": labs/2026-10-21-object-storage.md
+          - "Armazenamento de documentos no ClinicOdonto": sinteses/armazenamento-de-documentos.md
+          - "Decisão — Migração do Neon para o Supabase": decisoes/migracao-neon-supabase.md
+      - Laboratório 6 - CAP, ACID e BASE:
+          - "Resumo do laboratório": labs/2026-11-04-cap-acid-base.md
+          - "CAP, ACID e BASE": sinteses/cap-acid-base.md
+          - "Controle de concorrência otimista": sinteses/concorrencia-otimista.md
+          - "Decisão — Bloqueio otimista em Recepcionista": decisoes/bloqueio-otimista-recepcionista.md
+      - Laboratório 7 - LLM Wiki (OKF):
+          - "Resumo do laboratório": labs/2026-12-llm-wiki.md
+          - "Organização da Wiki": sinteses/organizacao-da-wiki.md
+  - Pendências e melhorias futuras:
+      - "Visão geral": pendencias/visao-geral.md
+      - "P01 — Quem confirma a consulta": pendencias/p01-quem-confirma-a-consulta.md
+      - "P02 — Estoque de equipamentos (opcional)": pendencias/p02-estoque-de-equipamentos.md
+      - "P03 — Status de falta e comparecimento": pendencias/p03-status-de-falta-e-comparecimento.md
+      - "P04 — Segurança, RLS e autorização por perfil": pendencias/p04-rls-ativo-e-conexao-do-backend.md
+      - "P07 — Estratégia de schema e Flyway": pendencias/p07-estrategia-de-schema-e-flyway.md
+      - "P08 — Decisão sobre a tecnologia de cache": pendencias/p08-cache-redis-na-configuracao-atual.md
+      - "P09 — Método getVersion da Recepcionista": pendencias/p09-getversion-da-recepcionista.md
+  - Histórico:
+      - "Questões documentais e decisões esclarecidas": historico/questoes-documentais.md
+  - Fontes:
+      - "Inventário": fontes/visao-geral.md
+      - "Diagramas UML do ClinicOdonto": fontes/diagramas-uml.md
+      - "Fonte — Documentação do projeto (RF e RNF)": fontes/documentacao-do-projeto.md
+      - "Fonte — MER conceitual e modelo relacional": fontes/mer-e-modelo-relacional.md
+      - "Fonte — Minimundo": fontes/minimundo.md
+      - "Fonte — Políticas SQL (RLS)": fontes/politicas-sql.md
+      - "Fonte — Relato histórico do projeto": fontes/relato-historico-do-projeto.md
+      - "Fonte — Relatório dos laboratórios": fontes/relatorio-dos-laboratorios.md
+  - Registro de alterações: log.md
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+validation:
+  links:
+    not_found: info
+    unrecognized_links: info

@@ -1,0 +1,31 @@
+:root {
+  --clinic-teal: #0d9488;
+  --clinic-dark: #164e63;
+  --clinic-light: #f0fdfa;
+}
+.md-header {
+  background-color: var(--clinic-dark);
+}
+.md-tabs {
+  background-color: var(--clinic-teal);
+}
+.md-typeset a {
+  color: var(--clinic-teal);
+}
+.md-typeset a:hover {
+  color: var(--clinic-dark);
+}
+.md-typeset h1,
+.md-typeset h2 {
+  color: var(--clinic-dark);
+  font-weight: 700;
+}
+.md-typeset pre,
+.md-typeset .admonition {
+  border-radius: 10px;
+}
+.md-header__button.md-logo img {
+  height: 2rem;
+  width: auto;
+  object-fit: contain;
+}
