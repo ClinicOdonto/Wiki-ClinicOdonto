@@ -1,68 +1,35 @@
 # ClinicOdonto — LLM Wiki
 
-Base de conhecimento do projeto ClinicOdonto (Banco de Dados II, IFPB Campus Esperança), escrita em Markdown no padrão **Open Knowledge Format (OKF)**, mantida com auxílio de agentes de IA e publicada com MkDocs Material.
-
-## Estrutura
+Base de conhecimento do projeto ClinicOdonto, no padrão **Open Knowledge Format (OKF)**.
 
 ```text
-ClinicOdonto-LLM-Wiki/
-├── CLAUDE.md
-├── GEMINI.md
-├── README.md
-├── mkdocs.yml
-├── modelos/                  modelos de página
-├── raw/                      evidências originais (não editar)
-├── tools/
-│   ├── esquema.base.md       modelo das instruções dos agentes
-│   ├── gerar_esquemas.py     geração das instruções
-│   └── revisar_wiki.py       revisão da documentação (lint)
-├── wiki/                     documentação por assunto
-└── .github/workflows/        publicação no GitHub Pages
+raw/        fontes originais do projeto (não editar)
+wiki/       documentação organizada por assunto
+modelos/    modelos de páginas
+tools/      esquema.base.md, gerar_esquemas.py, revisar_wiki.py
+CLAUDE.md   instruções para Claude Code (gerado)
+GEMINI.md   instruções para Gemini/Antigravity (gerado)
 ```
 
-## Como usar
+## Uso
 
-**Obsidian:** abra a pasta do repositório como cofre. Comece por `wiki/index.md`.
-
-**Antigravity ou Claude Code:** abra a pasta do repositório. O agente utiliza `GEMINI.md` ou `CLAUDE.md` como referência para seguir as regras da Wiki.
-
-Exemplos de pedidos:
-- `ingerir raw/<arquivo>`: lê a fonte e atualiza as páginas afetadas, o índice e o registro.
-- `revisar a wiki`: executa a revisão e relata os problemas.
-- `responder com base na wiki: <pergunta>`.
+1. Abra a pasta do repositório no **Obsidian** e comece por `wiki/index.md`.
+2. Abra o projeto no **Claude Code** ou **Antigravity** para trabalhar com a Wiki.
+3. Peça: `ingerir raw/<arquivo>` para incorporar uma fonte à documentação.
+4. Peça: `revisar a wiki` para verificar problemas na documentação.
+5. Faça perguntas usando: `responder com base na wiki: <pergunta>`.
 
 ## Manutenção
 
-**Gerar as instruções dos agentes:**
-
-Após alterar `tools/esquema.base.md`, execute:
-
-```bash
-python tools/gerar_esquemas.py
-```
-
-O comando atualiza `CLAUDE.md` e `GEMINI.md`. Não edite esses arquivos diretamente; faça as alterações no arquivo-base.
-
-**Revisar a Wiki (lint):**
-
-```bash
-python tools/revisar_wiki.py
-```
-
-**Executar o site localmente:**
-
-```bash
-pip install mkdocs-material
-python -m mkdocs serve
-```
-
-Acesse `http://127.0.0.1:8000/`.
+- Gerar as instruções dos agentes: `python tools/gerar_esquemas.py`
+- Revisar a documentação: `python tools/revisar_wiki.py`
+- Executar o site localmente: `python -m mkdocs serve`
 
 ## Regras principais
 
-- `raw/` é somente leitura. A documentação é construída a partir dessas fontes.
-- Cada afirmação deve apresentar uma etiqueta: `[confirmado]`, `[relatado]`, `[inferido]` ou `[pendente]`.
-- Contradições entre fontes devem ser registradas em `wiki/pendencias/`. Nenhuma versão deve ser escolhida sem evidências.
-- Nunca registrar senhas, tokens, arquivos `.env` ou dados reais de pacientes.
+- `raw/` contém fontes originais e não deve ser alterada.
+- As afirmações devem utilizar etiquetas de evidência: `[confirmado]`, `[relatado]`, `[inferido]` ou `[pendente]`.
+- Contradições devem ser registradas em `wiki/pendencias/`.
+- Nunca registrar credenciais ou dados reais de pacientes.
 
-Esta Wiki não integra API de LLM, embeddings ou banco vetorial: é uma documentação organizada em Markdown.
+A Wiki é uma documentação em Markdown, sem integração com API de LLM, embeddings ou banco vetorial.
