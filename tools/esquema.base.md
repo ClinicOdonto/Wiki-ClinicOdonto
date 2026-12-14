@@ -1,4 +1,4 @@
-{{TITULO}}
+{{ARQUIVO}} — Esquema do LLM Wiki: ClinicOdonto (Sistema de Gerenciamento para Clinica Odontologica)
 
 <!-- @IF AGENTE=claude -->
 Este repositório é a base de conhecimento do projeto acadêmico ClinicOdonto (disciplina Banco de Dados II, 2026.2, IFPB Campus Esperança), no padrão Open Knowledge Format (OKF) e na ideia de LLM Wiki de Karpathy: o agente **mantém** uma wiki em Markdown entre as fontes e as perguntas.
