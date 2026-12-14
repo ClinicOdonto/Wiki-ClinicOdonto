@@ -1,4 +1,4 @@
-# ClinicOdonto — instruções para o agente (Antigravity / Gemini)
+GEMINI.md — Esquema do LLM Wiki: ClinicOdonto (Sistema de Gerenciamento para Clinica Odontologica)
 
 As regras completas estão em **CLAUDE.md**. Leia esse arquivo e `wiki/index.md` antes de qualquer tarefa.
 

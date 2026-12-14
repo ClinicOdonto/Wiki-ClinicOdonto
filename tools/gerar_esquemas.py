@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import re
 
@@ -11,20 +10,12 @@ AVISO = (
 )
 
 AGENTES = {
-    "claude": (
-        "CLAUDE.md",
-        "completo",
-        "# ClinicOdonto — instruções da LLM Wiki",
-    ),
-    "gemini": (
-        "GEMINI.md",
-        "enxuto",
-        "# ClinicOdonto — instruções para o agente (Antigravity / Gemini)",
-    ),
+    "claude": ("CLAUDE.md", "completo"),
+    "gemini": ("GEMINI.md", "enxuto"),
 }
 
 
-def gerar(base, agente, perfil, arquivo, titulo):
+def gerar(base, agente, perfil, arquivo):
     linhas = []
     pilha = []
 
@@ -54,7 +45,7 @@ def gerar(base, agente, perfil, arquivo, titulo):
         raise ValueError(f"Existe @IF sem @ENDIF para {agente}.")
 
     texto = "\n".join(linhas)
-    texto = texto.replace("{{TITULO}}", titulo)
+    texto = texto.replace("{{ARQUIVO}}", arquivo)
     texto = texto.replace("{{AVISO_GERACAO}}", AVISO)
 
     if "{{" in texto or "}}" in texto:
@@ -68,8 +59,8 @@ def main():
 
     resultados = []
 
-    for agente, (arquivo, perfil, titulo) in AGENTES.items():
-        texto = gerar(base, agente, perfil, arquivo, titulo)
+    for agente, (arquivo, perfil) in AGENTES.items():
+        texto = gerar(base, agente, perfil, arquivo)
         resultados.append((arquivo, texto))
 
     for arquivo, texto in resultados:
